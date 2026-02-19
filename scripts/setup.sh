@@ -48,6 +48,19 @@ CREATE TABLE IF NOT EXISTS tokens (
 );
 
 CREATE TABLE IF NOT EXISTS jobs (
-    id INTEGER PRIMARY KE
+    id INTEGER PRIMARY KEY,
+    token_id INTEGER NOT NULL,
+    script TEXT NOT NULL,
+    status TEXT DEFAULT 'pending',
+    output TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    finished_at DATETIME,
+    FOREIGN KEY(token_id) REFERENCES tokens(id)
+);
+EOF
+else
+    echo "[6/6] SQLite DB already exists, skipping..."
+fi
 
-
+echo "blink-fn  setup complete!"
+echo "Database path: $DB_FILE"
