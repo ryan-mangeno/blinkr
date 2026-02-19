@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+
+set -e
+
+echo "=== blink Setup Script ==="
+
+echo "[1/6] Updating system packages..."
+sudo apt-get update -y
+
+echo "[2/6] Installing essential packages..."
+sudo apt-get install -y \
+    build-essential \
+    curl \
+    git \
+    libsqlite3-dev \
+    pkg-config \
+    libssl-dev \
+    openssh-client \
+    openssh-server
+
+if ! command -v rustc &> /dev/null; then
+    echo "[3/6] Installing Rust toolchain..."
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+    source $HOME/.cargo/env
+else
+    echo "[3/6] Rust already installed, skipping..."
+fi
+
+rustc --version && cargo --version
+
+DB_DIR="$HOME/blink_db"
+if [ ! -d "$DB_DIR" ]; then
+    echo "[5/6] Creating blink DB directory..."
+    mkdir -p "$DB_DIR"
+else
+    echo "[5/6] blink DB directory already exists, skipping..."
+fi
+
+DB_FILE="$DB_DIR/blink.db"
+if [ ! -f "$DB_FILE" ]; then
+    echo "[6/6] Initializing SQLite database..."
+    sqlite3 "$DB_FILE" <<EOF
+CREATE TABLE IF NOT EXISTS tokens (
+    id INTEGER PRIMARY KEY,
+    token TEXT UNIQUE NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS jobs (
+    id INTEGER PRIMARY KE
+
+

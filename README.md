@@ -1,2 +1,2 @@
-# blinkr
+# blink-fn
 bare bones serverless computing
