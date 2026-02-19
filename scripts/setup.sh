@@ -5,7 +5,7 @@ set -e
 echo "=== blink Setup Script ==="
 
 echo "[1/6] Updating system packages..."
-sudo apt-get update -y
+sudo apt-get update -y >/dev/null 2>&1
 
 echo "[2/6] Installing essential packages..."
 sudo apt-get install -y \
@@ -16,17 +16,15 @@ sudo apt-get install -y \
     pkg-config \
     libssl-dev \
     openssh-client \
-    openssh-server
+    openssh-server >/dev/null 2>&1
 
 if ! command -v rustc &> /dev/null; then
     echo "[3/6] Installing Rust toolchain..."
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y >/dev/null 2>&1
     source $HOME/.cargo/env
 else
     echo "[3/6] Rust already installed, skipping..."
 fi
-
-rustc --version && cargo --version
 
 DB_DIR="$HOME/blink_db"
 if [ ! -d "$DB_DIR" ]; then
