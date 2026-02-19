@@ -21,10 +21,11 @@ sudo apt-get install -y \
 if ! command -v rustc &> /dev/null; then
     echo "[3/6] Installing Rust toolchain..."
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y >/dev/null 2>&1
-    source $HOME/.cargo/env
 else
     echo "[3/6] Rust already installed, skipping..."
 fi
+
+source $HOME/.cargo/env
 
 DB_DIR="$HOME/blink_db"
 if [ ! -d "$DB_DIR" ]; then
